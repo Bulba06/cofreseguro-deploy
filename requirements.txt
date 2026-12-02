@@ -3,3 +3,4 @@ cryptography
 argon2-cffi
 mysql-connector-python
 gunicorn
+asgiref

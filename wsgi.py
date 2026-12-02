@@ -34,3 +34,7 @@ if __name__ == "__main__":
     # Permite rodar o artefato de producao localmente, se necessario.
     porta = int(os.environ.get("PORT", "8080"))
     application.run(host="0.0.0.0", port=porta)
+
+# Adaptador WSGI->ASGI (o engine de producao usa worker ASGI/uvicorn).
+from asgiref.wsgi import WsgiToAsgi
+asgi_app = WsgiToAsgi(application)
